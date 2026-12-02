@@ -1,0 +1,431 @@
+{
+  "info": {
+    "_postman_id": "c3170e95-ef14-4d0d-b480-8f7932d4617c",
+    "name": "ЛР4 Лузянин — GoREST итоговая",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Пять запросов последовательно; Bearer Token задаётся локально в gorestToken. Экспорт не содержит токена."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{gorestToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://gorest.co.in/public/v2"
+    },
+    {
+      "key": "gorestToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "userEmail",
+      "value": ""
+    },
+    {
+      "key": "fullName",
+      "value": "Захар Лузянин"
+    },
+    {
+      "key": "updatedName",
+      "value": "Захар Лузянин — ЛР4"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Список пользователей",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/users?per_page=5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ],
+          "query": [
+            {
+              "key": "per_page",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Список пользователей\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+            ],
+            "id": "08b53b9f-afd3-45c3-8157-4e3e9ecdeff2"
+          }
+        }
+      ],
+      "response": [
+        {
+          "id": "de713428-a3be-4cc9-a3d9-56591683cb27",
+          "name": "200 — фактический контрольный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://gorest.co.in/public/v2/users?per_page=5"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 8726369,\n    \"name\": \"Захар Лузянин — ЛР4\",\n    \"email\": \"luzyanin.lr4.1796189104271.248@example.com\",\n    \"gender\": \"male\",\n    \"status\": \"inactive\"\n  },\n  {\n    \"id\": 8726368,\n    \"name\": \"Захар Лузянин\",\n    \"email\": \"luzyanin.lr4.1796188855913@example.com\",\n    \"gender\": \"male\",\n    \"status\": \"active\"\n  },\n  {\n    \"id\": 8724253,\n    \"name\": \"Ishita Rao\",\n    \"email\": \"ishita_rao_35405@mehta.example\",\n    \"gender\": \"female\",\n    \"status\": \"inactive\"\n  },\n  {\n    \"id\": 8724251,\n    \"name\": \"Dhruv Reddy\",\n    \"email\": \"dhruv_reddy_80561@reddy.example\",\n    \"gender\": \"male\",\n    \"status\": \"inactive\"\n  },\n  {\n    \"id\": 8724249,\n    \"name\": \"Ravi Patel\",\n    \"email\": \"ravi_patel_42940@mehta.example\",\n    \"gender\": \"male\",\n    \"status\": \"active\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "02 Создать пользователя",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{fullName}}\",\n  \"gender\": \"male\",\n  \"email\": \"{{userEmail}}\",\n  \"status\": \"active\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"userEmail\", \"luzyanin.lr4.\" + Date.now() + \".\" + pm.variables.replaceIn(\"{{$randomInt}}\") + \"@example.com\");",
+              "pm.collectionVariables.unset(\"userId\");"
+            ],
+            "id": "00a8e92f-fb36-4208-8a3c-0d74b7f1ed8e"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "if (pm.response.code === 201) { const u = pm.response.json(); pm.collectionVariables.set(\"userId\", String(u.id)); }",
+              "pm.test(\"Создан пользователь Лузянин\", () => { const u=pm.response.json(); pm.expect(u.name).to.eql(pm.collectionVariables.get(\"fullName\")); pm.expect(u.email).to.eql(pm.collectionVariables.get(\"userEmail\")); pm.expect(u.status).to.eql(\"active\"); });"
+            ],
+            "id": "955e6d33-a54a-4933-ac22-06ae8a98aa13"
+          }
+        }
+      ],
+      "response": [
+        {
+          "id": "409b1ac4-acce-45ec-981c-e6396105037c",
+          "name": "201 — фактический контрольный ответ",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://gorest.co.in/public/v2/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Захар Лузянин\",\n  \"gender\": \"male\",\n  \"email\": \"luzyanin.lr4.control.1796189390668@example.com\",\n  \"status\": \"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 8726370,\n  \"name\": \"Захар Лузянин\",\n  \"email\": \"luzyanin.lr4.control.1796189390668@example.com\",\n  \"gender\": \"male\",\n  \"status\": \"active\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "03 Получить по id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/users/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Идентификатор совпадает\", () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get(\"userId\")));"
+            ],
+            "id": "ac2f3e58-4b5a-48f9-b1b5-a4c599a1ec81"
+          }
+        }
+      ],
+      "response": [
+        {
+          "id": "1549b84c-c76c-417e-bb5d-2fafdcc4fd51",
+          "name": "200 — фактический контрольный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://gorest.co.in/public/v2/users/8726370"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 8726370,\n  \"name\": \"Захар Лузянин\",\n  \"email\": \"luzyanin.lr4.control.1796189390668@example.com\",\n  \"gender\": \"male\",\n  \"status\": \"active\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "04 Изменить имя и статус",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/users/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{userId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{updatedName}}\",\n  \"status\": \"inactive\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Идентификатор совпадает\", () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get(\"userId\")));",
+              "pm.test(\"Имя и статус обновлены\", () => { const u=pm.response.json(); pm.expect(u.name).to.eql(pm.collectionVariables.get(\"updatedName\")); pm.expect(u.status).to.eql(\"inactive\"); });"
+            ],
+            "id": "be798403-7486-4c2a-b2e3-d47f433340ee"
+          }
+        }
+      ],
+      "response": [
+        {
+          "id": "be8785b9-913e-4033-a28b-141dae8b62c8",
+          "name": "200 — фактический контрольный ответ",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://gorest.co.in/public/v2/users/8726370",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Захар Лузянин — ЛР4\",\n  \"status\": \"inactive\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 8726370,\n  \"name\": \"Захар Лузянин — ЛР4\",\n  \"email\": \"luzyanin.lr4.control.1796189390668@example.com\",\n  \"gender\": \"male\",\n  \"status\": \"inactive\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "05 Проверить изменения",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/users/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Идентификатор совпадает\", () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get(\"userId\")));",
+              "pm.test(\"Имя и статус обновлены\", () => { const u=pm.response.json(); pm.expect(u.name).to.eql(pm.collectionVariables.get(\"updatedName\")); pm.expect(u.status).to.eql(\"inactive\"); });"
+            ],
+            "id": "d973edb9-1a1d-4f79-a6f3-714c81bcc6e8"
+          }
+        }
+      ],
+      "response": [
+        {
+          "id": "2902def5-2ea8-4155-91cd-7fa14beda633",
+          "name": "200 — фактический контрольный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://gorest.co.in/public/v2/users/8726370"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 8726370,\n  \"name\": \"Захар Лузянин — ЛР4\",\n  \"email\": \"luzyanin.lr4.control.1796189390668@example.com\",\n  \"gender\": \"male\",\n  \"status\": \"inactive\"\n}"
+        }
+      ]
+    }
+  ]
+}
